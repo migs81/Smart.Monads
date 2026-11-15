@@ -1,3 +1,4 @@
+
 namespace Smart.Monads.Tests;
 
 public class OptionTests
@@ -28,7 +29,7 @@ public class OptionTests
         string? input = null;
 
         // act
-        var record = Record.Exception(() => Option<string>.Some(input));
+        var record = Record.Exception(() => Option<string>.Some(input!));
 
         // assert
         Assert.IsType<ArgumentNullException>(record);
@@ -53,5 +54,56 @@ public class OptionTests
         Assert.Equal("test", option.GetValueOrDefault("test"));
     }
 
+    #endregion
+    
+    #region Map
+    
+    [Fact]
+    public void Map_WhenOptionIsSome_ReturnsMappedValue()
+    {
+        // arrange
+        var option = Option<string>.Some("test");
+
+        // act
+        var result = option.Map(value => value.Length);
+
+        // assert
+        Assert.True(result.IsSome);
+        Assert.Equal(4, result.GetValueOrDefault());
+    }
+
+    [Fact]
+    public void Map_WhenOptionIsNone_ReturnsNone()
+    {
+        // arrange
+        var option = Option<string>.None();
+
+        // act
+        var result = option.Map(value => value.Length);
+
+        // assert
+        Assert.True(result.IsNone);
+    }
+    
+    [Fact]
+    public void Map_WhenMapIsNull_ThrowsArgumentNullException()
+    {
+        // arrange
+        var option = Option<string>.Some("test");
+
+        // act
+        var result = Record.Exception(() => option.Map<int>(null!));
+
+        // assert
+        Assert.IsType<ArgumentNullException>(result);
+    }
+    #endregion
+    
+    #region Bind
+    
+    #endregion
+    
+    #region Match
+    
     #endregion
 }
