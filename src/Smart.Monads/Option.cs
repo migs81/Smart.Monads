@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Text;
 
 namespace Smart.Monads
@@ -45,6 +46,25 @@ namespace Smart.Monads
             return _value is null
                 ? Option<TResult>.None()
                 : Option<TResult>.Some(map(_value));
+        }
+
+        public Option<TResult> Bind<TResult>(Func<T, Option<TResult>> bind)
+        {
+            ArgumentNullException.ThrowIfNull(bind);
+
+            return _value is null
+                ? Option<TResult>.None()
+                : bind(_value);
+        }
+        
+        public TResult Match<TResult>(Func<T, TResult> some, Func<TResult> none)
+        {
+            ArgumentNullException.ThrowIfNull(some);
+            ArgumentNullException.ThrowIfNull(none);
+
+            return IsSome
+                ? some(_value!)
+                : none();
         }
         
         #endregion
