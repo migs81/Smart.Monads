@@ -28,14 +28,16 @@ namespace Smart.Monads
 
         #region public methods
 
-        public static Option<T> Some(T value)
-        {
-            ArgumentNullException.ThrowIfNull(value);
-            return new Option<T>(value);
-        }
-        
+        public static Option<T> Some(T value) => value is null 
+            ? throw new ArgumentNullException(nameof(value)) 
+            : new Option<T>(value);
+
         public static Option<T> None() => new(default);
         
+        public T? GetValueOrDefault() => _value;
+
+        public T GetValueOrDefault(T defaultValue) => _value ?? defaultValue;
+
         public Option<TResult> Map<TResult>(Func<T, TResult> map)
         {
             ArgumentNullException.ThrowIfNull(map);
@@ -44,12 +46,7 @@ namespace Smart.Monads
                 ? Option<TResult>.None()
                 : Option<TResult>.Some(map(_value));
         }
-
-        public T? GetValueOrDefault() => _value;
-
-        public T GetValueOrDefault(T defaultValue) =>
-            _value ?? defaultValue;
-
+        
         #endregion
     }
 }
