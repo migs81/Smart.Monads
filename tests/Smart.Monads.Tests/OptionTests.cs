@@ -17,6 +17,7 @@ public class OptionTests
         Assert.True(option.IsSome);
         Assert.False(option.IsNone);
         Assert.NotNull(option.GetValueOrDefault());
+        Assert.NotNull(option.GetValueOrDefault("test"));
         Assert.Equal(input, option.GetValueOrDefault());
     }
     
@@ -33,5 +34,24 @@ public class OptionTests
         Assert.IsType<ArgumentNullException>(record);
     }
     
+    #endregion
+    
+    #region None
+
+    [Fact]
+    public void None_ReturnsDefaultValue()
+    {
+        // arrange
+        
+        // act
+        var option = Option<string>.None();
+        
+        // assert
+        Assert.True(option.IsNone);
+        Assert.False(option.IsSome);
+        Assert.Null(option.GetValueOrDefault());
+        Assert.Equal("test", option.GetValueOrDefault("test"));
+    }
+
     #endregion
 }
