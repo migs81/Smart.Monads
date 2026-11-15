@@ -4,21 +4,6 @@ using System.Text;
 
 namespace Smart.Monads
 {
-    public class Person(string firstName, Option<string> lastName)
-    {
-        public string FirstName { get; } = firstName;
-        public Option<string> LastName { get; } = lastName;
-    }
-
-    public static class TestClass
-    {
-        public static void Test()
-        {
-            Person p1 = new Person("John", Option<string>.Some("Doe"));
-            Person p2 = new Person("John", Option<string>.None());
-        }
-    }
-    
     public class Option<T>
     {
         #region fields
