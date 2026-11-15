@@ -1,7 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Text;
 
 namespace Smart.Monads
 {
@@ -15,15 +12,25 @@ namespace Smart.Monads
 
         #region properties
 
-        public bool IsSome => _value is not null;
+        public bool IsSome { get; }
 
-        public bool IsNone => _value is null;
+        public bool IsNone => !IsSome;
 
         #endregion
         
         #region constructors
 
-        private Option(T? value) => _value = value;
+        private Option(T? value)
+        {
+            _value = value;
+            IsSome = true;
+        }
+
+        private Option()
+        {
+            _value = default;
+            IsSome = false;
+        }
         
         #endregion
 
@@ -33,7 +40,7 @@ namespace Smart.Monads
             ? throw new ArgumentNullException(nameof(value)) 
             : new Option<T>(value);
 
-        public static Option<T> None() => new(default);
+        public static Option<T> None() => new();
         
         public T? GetValueOrDefault() => _value;
 
