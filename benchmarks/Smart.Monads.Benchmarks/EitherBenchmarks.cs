@@ -9,10 +9,15 @@ namespace Smart.Monads.Benchmarks
     public class EitherBenchmarks
     {
         [Benchmark]
-        public void New()
+        public void Either_Left_Benchmark()
         {
-            Either<int, string> result = 0;
-            var x = result.Match(result => result.ToString(), error => error);
+            Either<int, string>.Left(0);
+        }
+        
+        [Benchmark]
+        public void Either_Right_Benchmark()
+        {
+            Either<int, string>.Right("test");
         }
     }
 }

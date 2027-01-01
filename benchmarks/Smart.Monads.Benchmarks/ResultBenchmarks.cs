@@ -1,8 +1,6 @@
-﻿using BenchmarkDotNet.Attributes;
+﻿using System;
+using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Order;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Smart.Monads.Benchmarks
 {
@@ -12,14 +10,15 @@ namespace Smart.Monads.Benchmarks
     public class ResultBenchmarks
     {
         [Benchmark]
-        public void New()
+        public void Result_Operator_Value_Benchmark()
         {
-            var result = GetNumber();
+            Result<int> result = 10;
         }
-
-        private static Result<int> GetNumber()
+        
+        [Benchmark]
+        public void Result_Operator_Exception_Benchmark()
         {
-            return 10;
+            Result<int> result = new InvalidOperationException("test");
         }
     }
 }
