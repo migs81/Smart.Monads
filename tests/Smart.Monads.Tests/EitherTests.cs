@@ -26,6 +26,7 @@ public class EitherTests
         
         // act
         var result = Record.Exception(() => Either<string, int>.Left(input));
+        
         // assert
         Assert.IsType<ArgumentNullException>(result);
     }
@@ -68,88 +69,105 @@ public class EitherTests
     [Fact]
     public void Match_WhenLeft_ReturnsLeftResult()
     {
+        // arrange
         var result = Either<string, int>.Left("Error");
 
-        var actual = result.Match(
-            left => $"Left: {left}",
-            right => $"Right: {right}");
+        // act
+        var actual = result.Match(left => $"Left: {left}", right => $"Right: {right}");
 
+        // assert
         Assert.Equal("Left: Error", actual);
     }
 
     [Fact]
     public void Match_WhenRight_ReturnsRightResult()
     {
-        var result = Either<string, int>.Right(42);
+        // arrange
+        var result = Either<string, int>.Right(13);
 
-        var actual = result.Match(
-            left => $"Left: {left}",
-            right => $"Right: {right}");
+        // act
+        var actual = result.Match(left => $"Left: {left}", right => $"Right: {right}");
 
-        Assert.Equal("Right: 42", actual);
+        // assert
+        Assert.Equal("Right: 13", actual);
     }
 
     [Fact]
     public void Match_WhenLeft_DoesNotInvokeRightHandler()
     {
+        // arrange
         var result = Either<string, int>.Left("Error");
         var rightInvoked = false;
 
-        result.Match(
-            left => left,
-            right =>
+        // act
+        result.Match(left => left, right =>
             {
                 rightInvoked = true;
                 return right.ToString();
             });
 
+        // assert
         Assert.False(rightInvoked);
     }
 
     [Fact]
     public void Match_WhenRight_DoesNotInvokeLeftHandler()
     {
-        var result = Either<string, int>.Right(42);
+        // arrange
+        var result = Either<string, int>.Right(13);
         var leftInvoked = false;
 
-        result.Match(
-            left =>
+        // act
+        result.Match(left =>
             {
                 leftInvoked = true;
                 return left;
             },
             right => right.ToString());
 
+        // assert
         Assert.False(leftInvoked);
     }
 
     [Fact]
     public void Match_WhenLeftHandlerIsNull_Throws()
     {
+        // arrange
         var result = Either<string, int>.Left("Error");
 
-        Assert.Throws<ArgumentNullException>(
-            () => result.Match<string>(null!, _ => "Right"));
+        // act
+        var record = Record.Exception(() => result.Match<string>(null!, _ => "Right"));
+        
+        // assert
+        Assert.IsType<ArgumentNullException>(record);
     }
 
     [Fact]
     public void Match_WhenRightHandlerIsNull_Throws()
     {
-        var result = Either<string, int>.Right(42);
+        // arrange
+        var result = Either<string, int>.Right(13);
 
-        Assert.Throws<ArgumentNullException>(
-            () => result.Match<string>(_ => "Left", null!));
+        // act
+        var record = Record.Exception(() => result.Match<string>(_ => "Left", null!));
+        
+        // assert
+        Assert.IsType<ArgumentNullException>(record);
     }
 
     [Fact]
     public void Match_WhenNotInitialized_Throws()
     {
+        // arrange
         var result = default(Either<string, int>);
 
-        Assert.Throws<InvalidOperationException>(
-            () => result.Match(
-                left => left,
-                right => right.ToString()));
+        // act
+        var record = Record.Exception(() => result.Match(
+            left => left,
+            right => right.ToString()));
+        
+        // assert
+        Assert.IsType<InvalidOperationException>(record);
     }
 
     #endregion
@@ -159,8 +177,10 @@ public class EitherTests
     [Fact]
     public void Default_WhenCreated_IsNotLeftOrRight()
     {
+        // act
         var result = default(Either<string, int>);
-
+        
+        // assert
         Assert.False(result.IsLeft);
         Assert.False(result.IsRight);
     }
