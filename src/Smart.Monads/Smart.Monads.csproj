@@ -1,9 +1,20 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
-	<LangVersion>12.0</LangVersion>
+    <LangVersion>default</LangVersion>
+    <TargetFrameworks>net10.0;net8.0</TargetFrameworks>
+
+    <PackageId>Smart.Monads</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Migs81</Authors>
+    <Description>A lightweight .NET library providing functional programming constructs such as Option, Result and Either for expressive and safe value handling.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/migs81/Smart.Monads</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/migs81/Smart.Monads</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>csharp;library;monads</PackageTags>
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
   </PropertyGroup>
 
   <ItemGroup>
